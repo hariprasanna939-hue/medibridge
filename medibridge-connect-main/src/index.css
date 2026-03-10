@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Medical calm palette */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Calm medical blue */
+    --primary: 210 70% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 15% 95%;
+    --secondary-foreground: 215 25% 25%;
+
+    --muted: 210 15% 93%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 210 60% 96%;
+    --accent-foreground: 210 70% 40%;
+
+    /* Status colors */
+    --success: 152 60% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 152 60% 95%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 38 92% 95%;
+
+    --danger: 0 72% 51%;
+    --danger-foreground: 0 0% 100%;
+    --danger-light: 0 72% 96%;
+
+    --critical: 0 84% 40%;
+    --critical-foreground: 0 0% 100%;
+    --critical-light: 0 84% 95%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 210 70% 50%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 25% 25%;
+    --sidebar-primary: 210 70% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 60% 96%;
+    --sidebar-accent-foreground: 210 70% 40%;
+    --sidebar-border: 210 20% 92%;
+    --sidebar-ring: 210 70% 50%;
+
+    /* Shadows */
+    --shadow-soft: 0 2px 8px -2px hsl(215 25% 15% / 0.08);
+    --shadow-card: 0 4px 16px -4px hsl(215 25% 15% / 0.1);
+    --shadow-elevated: 0 8px 32px -8px hsl(215 25% 15% / 0.15);
+  }
+
+  .dark {
+    --background: 222 20% 8%;
+    --foreground: 210 20% 98%;
+
+    --card: 222 20% 12%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 222 20% 12%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 210 70% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 20% 18%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 217 20% 18%;
+    --muted-foreground: 215 15% 60%;
+
+    --accent: 217 25% 20%;
+    --accent-foreground: 210 70% 65%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 217 20% 20%;
+    --input: 217 20% 20%;
+    --ring: 210 70% 55%;
+
+    --sidebar-background: 222 20% 10%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 210 70% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 25% 18%;
+    --sidebar-accent-foreground: 210 70% 65%;
+    --sidebar-border: 217 20% 18%;
+    --sidebar-ring: 210 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .card-medical {
+    @apply bg-card rounded-xl shadow-[var(--shadow-card)] border border-border/50;
+  }
+
+  .card-stat {
+    @apply bg-card rounded-2xl shadow-[var(--shadow-soft)] border border-border/30 p-5 transition-all duration-200 hover:shadow-[var(--shadow-card)];
+  }
+
+  .badge-severity-low {
+    @apply bg-[hsl(var(--success-light))] text-[hsl(var(--success))] border border-[hsl(var(--success)/0.2)];
+  }
+
+  .badge-severity-medium {
+    @apply bg-[hsl(var(--warning-light))] text-[hsl(var(--warning))] border border-[hsl(var(--warning)/0.2)];
+  }
+
+  .badge-severity-high {
+    @apply bg-[hsl(var(--danger-light))] text-[hsl(var(--danger))] border border-[hsl(var(--danger)/0.2)];
+  }
+
+  .badge-severity-critical {
+    @apply bg-[hsl(var(--critical-light))] text-[hsl(var(--critical))] border border-[hsl(var(--critical)/0.2)] animate-pulse;
+  }
+
+  .btn-accept {
+    @apply bg-[hsl(var(--success))] text-[hsl(var(--success-foreground))] hover:bg-[hsl(var(--success)/0.9)] shadow-[var(--shadow-soft)];
+  }
+
+  .btn-reject {
+    @apply bg-[hsl(var(--danger))] text-[hsl(var(--danger-foreground))] hover:bg-[hsl(var(--danger)/0.9)] shadow-[var(--shadow-soft)];
+  }
+
+  .status-available {
+    @apply bg-[hsl(var(--success))] text-[hsl(var(--success-foreground))];
+  }
+
+  .status-busy {
+    @apply bg-[hsl(var(--warning))] text-[hsl(var(--warning-foreground))];
+  }
+
+  .status-oncall {
+    @apply bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .readiness-score {
+    background: conic-gradient(hsl(var(--success)) calc(var(--score) * 1%),
+        hsl(var(--muted)) calc(var(--score) * 1%));
+  }
+}
+
+@layer utilities {
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+}
+
+/* Animations */
+@keyframes pulse-gentle {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes count-down {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 2s ease-in-out infinite;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/10 dark:bg-black/20 backdrop-blur-lg border border-white/20 dark:border-white/10 shadow-xl;
+  }
+
+  .glass-panel {
+    @apply bg-background/60 backdrop-blur-md border border-border/50;
+  }
+
+  .insight-gradient-stable {
+    @apply bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 border-emerald-500/20 text-emerald-700 dark:text-emerald-400;
+  }
+
+  .insight-gradient-warning {
+    @apply bg-gradient-to-br from-amber-500/10 to-amber-500/5 border-amber-500/20 text-amber-700 dark:text-amber-400;
+  }
+
+  .insight-gradient-critical {
+    @apply bg-gradient-to-br from-rose-500/10 to-rose-500/5 border-rose-500/20 text-rose-700 dark:text-rose-400;
+  }
+}
